@@ -83,9 +83,29 @@ In 5-fold cross-validation on training cuts, adding frame images and cut signals
 - Results cover one dataset and the first second after a cut.
 - ViNet-S outputs are scored without the authors' blur step, so CC values are not comparable with the paper.
 
-## Not yet implemented
+## More results (196 hard cuts)
+| Method | NSS | SIM | AUC-J | Recovery (frames) | Gaze in 9:16 crop |
+|---|---|---|---|---|---|
+| ViNet-S | 2.989 | 0.565 | 0.932 | 2.05 | 86.81% |
+| Reset | 2.770 | 0.532 | 0.919 | 5.77 | 86.49% |
+| Fixed fade | 3.034 | 0.570 | 0.933 | 1.92 | 87.43% |
+| CutGuard | 3.050 | 0.579 | 0.934 | 1.71 | 87.91% |
 
-Motion memory, guided filtering, recovery length, flicker ratio, object-boundary alignment, NSS, SIM, AUC, DHF1K and LEDOV experiments, INT8/ONNX export, latency and power tests.
+Recovery: first frame reaching 90% of ViNet-S's mean CC over frames 20-29.
+Reset has lower Excess Bleed than CutGuard, but much lower CC.
+
+## Tried and not used
+- Motion memory (Farneback flow) and guided filter: no improvement.
+- ViNet-S flicker ratio within shots is 0.655 (ideal 1); not improved.
+
+## Size and speed (ViNet-S only)
+- 36.3 MiB FP32; 9.9 MiB INT8 (CC 0.6400 vs 0.6423 on 100 frames).
+- CPU: 1.19 s/frame FP32, 2.01 s/frame INT8. Tesla T4: 107 ms/frame.
+- Not real time.
+
+## Not yet done
+Object-boundary metric (SAM 2), s-AUC, TCC, DHF1K/LEDOV experiments,
+power and phone tests.
 
 ## Running
 
